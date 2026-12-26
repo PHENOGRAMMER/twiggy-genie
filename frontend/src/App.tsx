@@ -730,14 +730,13 @@ function App() {
         <div className="app-brand"><span className="brand-mark"><Sparkles size={18} /></span><span>twiggy<span>genie</span></span></div>
         <button className="new-chat-button" onClick={() => { setConversationId(null); sessionStorage.removeItem(CONVERSATION_KEY); setMessages([]); setPendingConfirmation(false); setConfirmationStatus('') }}><span>＋</span> New conversation</button>
         <div className="sidebar-section-label">WORKSPACE</div>
-        <button className="sidebar-link active"><MessageSquare size={17} /><span>Genie chat</span><span className="nav-indicator" /></button>
+        <button className={`sidebar-link ${!showOrders ? 'active' : ''}`} onClick={() => setShowOrders(false)}><MessageSquare size={17} /><span>Genie chat</span>{!showOrders && <span className="nav-indicator" />}</button>
         <button className="sidebar-link" onClick={() => void refreshCart()}><ShoppingCart size={17} /><span>Your cart</span>{cart?.item_count ? <b>{cart.item_count}</b> : null}</button>
         <button
           className={`sidebar-link ${showOrders ? 'active' : ''}`}
           onClick={async () => {
-            const next = !showOrders
-            setShowOrders(next)
-            if (next && token) {
+            setShowOrders(true)
+            if (token) {
               setOrdersBusy(true)
               try {
                 const data = await apiRequest<{ orders: typeof orders }>('/api/orders', { token })
@@ -749,26 +748,8 @@ function App() {
           }}
         >
           <Clock size={17} /><span>Order history</span>{orders.length > 0 ? <b>{orders.length}</b> : null}
+          {showOrders && <span className="nav-indicator" />}
         </button>
-        {showOrders && (
-          <div style={{ display: 'grid', gap: '6px', padding: '6px 4px', maxHeight: '220px', overflowY: 'auto' }}>
-            {ordersBusy ? (
-              <small style={{ color: 'var(--muted)' }}>Loading orders…</small>
-            ) : orders.length === 0 ? (
-              <small style={{ color: 'var(--muted)' }}>No orders yet.</small>
-            ) : (
-              orders.map((o) => (
-                <div key={o.id} style={{ fontSize: '12px', padding: '8px', borderRadius: '8px', border: '1px solid var(--border)', display: 'grid', gap: '2px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
-                    <span>₹{o.total_rupees.toFixed(2)}</span>
-                    <span>{o.status}</span>
-                  </div>
-                  <small style={{ color: 'var(--muted)' }}>{o.id.slice(0, 8)}…</small>
-                </div>
-              ))
-            )}
-          </div>
-        )}
         <div className="sidebar-section-label preferences-label">YOUR PREFERENCES</div>
         <div className="preference-card">
           <div className="preference-icon"><Leaf size={16} /></div>
@@ -796,8 +777,49 @@ function App() {
           <div className="topbar-right"><ThemeToggle isDarkMode={isDarkMode} onToggle={toggleTheme} /><span className="secure-pill"><ShieldCheck size={14} /> Secure ordering</span><button className="mobile-cart-button" onClick={() => void refreshCart()}><ShoppingCart size={17} />{cart?.item_count ? <b>{cart.item_count}</b> : null}</button></div>
         </header>
 
-        <div className={`conversation-area ${messages.length === 0 ? 'empty-conversation' : ''}`}>
-          {messages.length === 0 ? (
+        <div className={`conversation-area ${!showOrders && messages.length === 0 ? 'empty-conversation' : ''}`}>
+          {showOrders ? (
+            <div style={{ maxWidth: '720px', width: '100%', margin: '0 auto', padding: '24px 16px', display: 'grid', gap: '16px', color: 'var(--text)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: '20px' }}>Order history</h2>
+                  <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--muted)' }}>Your recent orders and their current status</p>
+                </div>
+                <button className="secondary-button" onClick={() => setShowOrders(false)}>Back to chat</button>
+              </div>
+              {ordersBusy ? (
+                <p style={{ color: 'var(--muted)' }}>Loading orders…</p>
+              ) : orders.length === 0 ? (
+                <p style={{ color: 'var(--muted)' }}>No orders placed yet.</p>
+              ) : (
+                <div style={{ display: 'grid', gap: '12px' }}>
+                  {orders.map((o) => (
+                    <div key={o.id} style={{ padding: '16px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--surface)', display: 'grid', gap: '8px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <strong style={{ fontSize: '16px' }}>₹{o.total_rupees.toFixed(2)}</strong>
+                        <span style={{ fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '999px', background: 'var(--accent-soft)', color: 'var(--accent)' }}>{o.status}</span>
+                      </div>
+                      <div style={{ fontSize: '13px', color: 'var(--muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                        <span>Order ID: {o.id}</span>
+                        {o.created_at && <span>{new Date(o.created_at).toLocaleString()}</span>}
+                      </div>
+                      <div>
+                        <button
+                          className="secondary-button"
+                          onClick={() => {
+                            setShowOrders(false)
+                            void sendMessage(`Track my order ${o.id}`)
+                          }}
+                        >
+                          Track in Genie
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : messages.length === 0 ? (
             <div className="welcome-state">
               <div className="welcome-orbit"><span className="orbit-ring ring-one" /><span className="orbit-ring ring-two" /><span className="welcome-spark"><Sparkles size={27} /></span><span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" /></div>
               <span className="eyebrow welcome-eyebrow">YOUR FOOD, YOUR WAY</span>
