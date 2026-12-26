@@ -257,6 +257,9 @@ function AuthScreen({ onAuthenticated, isDarkMode, onToggleTheme }: {
           body: { ...profilePayload, email, password, ...(address ? { address } : {}) },
         })
       }
+      if (mode === 'signup' && fullName.trim()) {
+        localStorage.setItem('twiggy_genie_display_name', fullName.trim())
+      }
       onAuthenticated(result.token)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to start your session.')
@@ -695,7 +698,8 @@ function App() {
 
   const cart = cartData?.cart ?? null
   const isHighValuePending = confirmationStatus === 'awaiting_additional_confirmation'
-  const greetingName = profile.email?.split('@')[0] ?? 'Food lover'
+  const savedDisplayName = typeof window !== 'undefined' ? localStorage.getItem('twiggy_genie_display_name')?.trim() : ''
+  const greetingName = savedDisplayName || profile.email?.split('@')[0] || 'Food lover'
   const subtotal = cart?.subtotal_paise ?? 0
   const budget = cart?.budget_paise ?? profile.profile.budget * 100
   const budgetPercent = budget > 0 ? Math.min(100, (subtotal / budget) * 100) : 0
