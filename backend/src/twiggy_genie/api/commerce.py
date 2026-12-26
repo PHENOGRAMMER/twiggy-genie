@@ -242,7 +242,7 @@ def list_orders(
     orders = db.scalars(
         select(Order)
         .where(Order.user_id == user.id)
-        .order_by(Order.created_at.desc())
+        .order_by(Order.placed_at.desc())
         .limit(20)
     ).all()
     return {
@@ -253,7 +253,7 @@ def list_orders(
                 "status": o.status,
                 "total_paise": o.total_paise,
                 "total_rupees": round(o.total_paise / 100, 2),
-                "created_at": o.created_at.isoformat() if o.created_at else None,
+                "created_at": o.placed_at.isoformat() if o.placed_at else None,
             }
             for o in orders
         ]
