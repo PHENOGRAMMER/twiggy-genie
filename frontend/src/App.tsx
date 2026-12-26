@@ -354,6 +354,16 @@ function ToolTimeline({ tools }: { tools: ToolActivity[] }) {
   )
 }
 
+function formatMessageContent(text: string): string {
+  return text
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/__(.*?)__/g, '$1')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+}
+
 function App() {
   const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY))
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem(THEME_KEY) === 'dark')
@@ -744,7 +754,7 @@ function App() {
                   {message.role === 'assistant' && <div className="message-avatar"><Sparkles size={15} /></div>}
                   <div className="message-content-wrap">
                     <div className="message-author">{message.role === 'assistant' ? 'Twiggy Genie' : 'You'} <span>{message.role === 'assistant' ? 'AI FOOD ASSISTANT' : 'YOU'}</span></div>
-                    {message.content && <div className={`message-bubble ${message.role}`}>{message.content}</div>}
+                    {message.content && <div className={`message-bubble ${message.role}`}>{message.role === 'assistant' ? formatMessageContent(message.content) : message.content}</div>}
                     {message.role === 'assistant' && <ToolTimeline tools={message.tools ?? []} />}
                     {message.streaming && <div className="thinking-line"><span /><span /><span /> <small>Genie is working through your request</small></div>}
                   </div>
