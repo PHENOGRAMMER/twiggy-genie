@@ -661,6 +661,22 @@ function App() {
     }
   }
 
+  const setDefaultAddress = async (addressId: string) => {
+    if (!token) return
+    setAddressBusy(true)
+    setAddressError('')
+    try {
+      await apiRequest(`/api/me/addresses/${addressId}/default`, { method: 'PATCH', token })
+      const updated = await apiRequest<UserProfile>('/api/me', { token })
+      setProfile(updated)
+      setToast('Default delivery address updated.')
+    } catch (err) {
+      setAddressError(err instanceof Error ? err.message : 'Could not update default address.')
+    } finally {
+      setAddressBusy(false)
+    }
+  }
+
   const addAddress = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!token || !profile) return
@@ -835,11 +851,25 @@ function App() {
           <summary>
             <MapPin size={15} />
             <span>
-              <strong>{profile.addresses.length === 0 ? 'Add delivery address' : 'Add another delivery address'}</strong>
+              <strong>{profile.addresses.length === 0 ? 'Add delivery address' : 'Delivery addresses'}</strong>
               <small>{profile.addresses.length === 0 ? 'Needed before an order can be delivered' : `${profile.addresses.length} saved`}</small>
             </span>
             <ChevronDown size={15} />
           </summary>
+          {profile.addresses.length > 0 && (
+            <div className="saved-addresses" style={{ display: 'grid', gap: '8px', marginBottom: '12px' }}>
+              {profile.addresses.map((addr) => (
+                <div key={addr.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '12px', padding: '8px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                  <span>{addr.address_line}, {addr.city} {addr.postal_code}</span>
+                  {addr.is_default ? (
+                    <span style={{ fontWeight: 600, color: 'var(--accent)' }}>Default</span>
+                  ) : (
+                    <button type="button" className="secondary-button" disabled={addressBusy} onClick={() => setDefaultAddress(addr.id)} style={{ padding: '4px 8px', fontSize: '11px' }}>Set default</button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
           <form onSubmit={addAddress} className="address-form">
             <label>Address line<input required minLength={5} maxLength={1000} value={addressLine} onChange={(event) => setAddressLine(event.target.value)} placeholder="Flat, building, street, area" /></label>
             <div className="field-row"><label>State<input required minLength={2} maxLength={64} value={addressState} onChange={(event) => setAddressState(event.target.value)} /></label><label>PIN code<input required minLength={4} maxLength={12} value={postalCode} onChange={(event) => setPostalCode(event.target.value)} /></label></div>
