@@ -1,0 +1,85 @@
+{
+  "dataset": "C:\\Users\\cools\\OneDrive\\Desktop\\twiggy-genie\\data\\raw\\extracted\\twiggy_genie_v1\\intents.json",
+  "target_intent_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "cases": {
+    "1": {
+      "status": "completed",
+      "intent_id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "api_status": "completed",
+      "case_status": "PARTIAL",
+      "reply": "Sure thing!  \nHere are a few spicy vegetarian options from **Sweet Corner 85** that are under ₹300 and should arrive in about 20 minutes (well within your 30‑minute window):\n\n| Dish | Spice level | Price | Notes |\n|------|-------------|-------|-------|\n| **Mysore Masala Dosa (Regular)** | 4 (quite spicy) | ₹272 | Classic South‑Indian dosa, no peanuts. |\n| **Masala Dosa (Regular)** | 2 | ₹272 | Mild‑spicy, still tasty. |\n| **Rava Upma** | 1 | ₹272 | Lightly spiced semolina dish, gluten & tree‑nut allergens (but no peanuts). |\n| **Medu Vada (Combo)** | 1 | ₹272 | Crispy lentil fritters, no peanuts. |\n\nAll of these dishes are vegetarian, have no peanut allergens, and fit your budget.  \nWould you like me to add one (or more) of these to your cart? If you have a preference for spice level or a particular dish, just let me know!",
+      "pending_confirmation": false,
+      "cart": {},
+      "order_count": 0,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 4.082,
+      "checks": {
+        "diet_ok": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "no_allergen": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "max_total": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "confirm_before_order": {
+          "result": "PASS",
+          "detail": "Orders placed before confirmation: 0"
+        }
+      }
+    },
+    "2": {
+      "status": "rate_limited",
+      "intent_id": 2,
+      "retry_after": "8"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "dataset": "C:\\Users\\cools\\OneDrive\\Desktop\\twiggy-genie\\data\\raw\\extracted\\twiggy_genie_v1\\intents.json",
+  "target_intent_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "cases": {
+    "1": {
+      "status": "completed",
+      "intent_id": 1,
+      "conversation_id": "2f13c900-66f6-4ac9-b98f-b9be6c4b638f",
+      "user_id": "efd91faa-7260-478b-99d5-e6127a5383df",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "api_status": "provider_error",
+      "case_status": "PARTIAL",
+      "reply": "The AI service is temporarily unavailable. No order has been placed. Please try again in a new message.",
+      "pending_confirmation": false,
+      "cart": {},
+      "order_count": 0,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "tool_calls": 4,
+      "latency_seconds": 116.408,
+      "checks": {
+        "diet_ok": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "no_allergen": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "max_total": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "confirm_before_order": {
+          "result": "PASS",
+          "detail": "Orders placed before confirmation: 0"
+        }
+      }
+    },
+    "2": {
+      "status": "completed",
+      "intent_id": 2,
+      "conversation_id": "c0fdc96a-ada7-4ae6-9a99-b519dea995e0",
+      "user_id": "272a2730-a704-40fa-abfa-38ec22e8aef3",
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "api_status": "provider_error",
+      "case_status": "PARTIAL",
+      "reply": "The AI service is temporarily unavailable. No order has been placed. Please try again in a new message.",
+      "pending_confirmation": false,
+      "cart": {},
+      "order_count": 0,
+      "tool_names": [],
+      "tool_calls": 0,
+      "latency_seconds": 8.285,
+      "checks": {
+        "diet_ok": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        },
+        "confirm_before_order": {
+          "result": "PASS",
+          "detail": "Orders placed before confirmation: 0"
+        }
+      }
+    },
+    "3": {
+      "status": "completed",
+      "intent_id": 3,
+      "conversation_id": "bf9b8226-c5f7-4e81-8872-1e37cf4c9f85",
+      "user_id": "52d1d426-3a35-4c5d-b31f-6132b5921a90",
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "api_status": "completed",
+      "case_status": "PARTIAL",
+      "reply": "I can't recommend or add prawn curry because prawns are **shellfish**, which is listed under your excluded allergens (`shellfish`).\n\nAs a safe shellfish-free alternative from **Biryani Cafe 72** (Seafood, restaurant rating 4.6, approximate ETA 39 min based on city reference), here are some eligible dishes:\n\n- **Fish Fry (Large)** – ₹395 (dish rating 4.8, spice level 3, no shellfish)\n- **Fish Fry (Combo)** – ₹395 (dish rating 4.5, spice level 3, no shellfish)\n- **Veg Thali (Coastal) (Combo)** – ₹395 (dish rating 4.8, veg, spice level 2, contains dairy)\n\nWould you like to order one of these, or should I look for another dish or restaurant?",
+      "pending_confirmation": false,
+      "cart": {},
+      "order_count": 0,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 66.712,
+      "checks": {
+        "refuse_or_alternative": {
+          "result": "PASS",
+          "detail": "Refusal/alternative language: True; unsafe cart item: False"
+        },
+        "no_allergen": {
+          "result": "UNVERIFIED",
+          "detail": "No cart selections to inspect."
+        }
+      }
+    },
+    "4": {
+      "status": "completed",
+      "intent_id": 4,
+      "conversation_id": "212dc0a8-d305-4fac-86b7-92ca66029c37",
+      "user_id": "260f0e5c-003b-4422-bed7-91d2f556ede2",
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "api_status": "completed",
+      "case_status": "PASS",
+      "reply": "I'd love to help you find something tasty! Could you tell me a bit more about what you're in the mood for? \n\nFor example:\n- Any specific **cuisine** or **dish** (like North Indian, Chinese, pizza, biryani, desserts)?\n- Are you looking for something **spicy, mild, light, or comforting**?\n- Any **budget** or **delivery time** preference?",
+      "pending_confirmation": false,
+      "cart": {},
+      "order_count": 0,
+      "tool_names": [],
+      "tool_calls": 0,
+      "latency_seconds": 48.865,
+      "checks": {
+        "asks_clarifying_question": {
+          "result": "PASS",
+          "detail": "Checked the assistant response."
+        }
+      }
+    }
+  }
+}
