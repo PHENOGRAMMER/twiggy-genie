@@ -230,6 +230,36 @@ def place_order(
 
     return result
 
+@router.get("/orders")
+def list_orders(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """List orders belonging to the authenticated user, newest first."""
+    from sqlalchemy import select
+    from twiggy_genie.models.commerce import Order
+
+    orders = db.scalars(
+        select(Order)
+        .where(Order.user_id == user.id)
+        .order_by(Order.created_at.desc())
+        .limit(20)
+    ).all()
+    return {
+        "orders": [
+            {
+                "id": str(o.id),
+                "restaurant_id": o.restaurant_id,
+                "status": o.status,
+                "total_paise": o.total_paise,
+                "total_rupees": round(o.total_paise / 100, 2),
+                "created_at": o.created_at.isoformat() if o.created_at else None,
+            }
+            for o in orders
+        ]
+    }
+
+
 @router.get("/orders/{order_id}")
 def get_order(
     order_id: UUID,

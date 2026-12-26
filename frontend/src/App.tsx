@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChefHat,
   ChevronDown,
+  Clock,
   CircleAlert,
   Leaf,
   LoaderCircle,
@@ -386,6 +387,9 @@ function App() {
   const [addressLine, setAddressLine] = useState('')
   const [addressState, setAddressState] = useState('Maharashtra')
   const [postalCode, setPostalCode] = useState('')
+  const [orders, setOrders] = useState<Array<{ id: string; restaurant_id: string; status: string; total_rupees: number; created_at: string | null }>>([])
+  const [showOrders, setShowOrders] = useState(false)
+  const [ordersBusy, setOrdersBusy] = useState(false)
   const [addressBusy, setAddressBusy] = useState(false)
   const [addressError, setAddressError] = useState('')
   const [toast, setToast] = useState('')
@@ -728,6 +732,43 @@ function App() {
         <div className="sidebar-section-label">WORKSPACE</div>
         <button className="sidebar-link active"><MessageSquare size={17} /><span>Genie chat</span><span className="nav-indicator" /></button>
         <button className="sidebar-link" onClick={() => void refreshCart()}><ShoppingCart size={17} /><span>Your cart</span>{cart?.item_count ? <b>{cart.item_count}</b> : null}</button>
+        <button
+          className={`sidebar-link ${showOrders ? 'active' : ''}`}
+          onClick={async () => {
+            const next = !showOrders
+            setShowOrders(next)
+            if (next && token) {
+              setOrdersBusy(true)
+              try {
+                const data = await apiRequest<{ orders: typeof orders }>('/api/orders', { token })
+                setOrders(data.orders)
+              } finally {
+                setOrdersBusy(false)
+              }
+            }
+          }}
+        >
+          <Clock size={17} /><span>Order history</span>{orders.length > 0 ? <b>{orders.length}</b> : null}
+        </button>
+        {showOrders && (
+          <div style={{ display: 'grid', gap: '6px', padding: '6px 4px', maxHeight: '220px', overflowY: 'auto' }}>
+            {ordersBusy ? (
+              <small style={{ color: 'var(--muted)' }}>Loading orders…</small>
+            ) : orders.length === 0 ? (
+              <small style={{ color: 'var(--muted)' }}>No orders yet.</small>
+            ) : (
+              orders.map((o) => (
+                <div key={o.id} style={{ fontSize: '12px', padding: '8px', borderRadius: '8px', border: '1px solid var(--border)', display: 'grid', gap: '2px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
+                    <span>₹{o.total_rupees.toFixed(2)}</span>
+                    <span>{o.status}</span>
+                  </div>
+                  <small style={{ color: 'var(--muted)' }}>{o.id.slice(0, 8)}…</small>
+                </div>
+              ))
+            )}
+          </div>
+        )}
         <div className="sidebar-section-label preferences-label">YOUR PREFERENCES</div>
         <div className="preference-card">
           <div className="preference-icon"><Leaf size={16} /></div>
