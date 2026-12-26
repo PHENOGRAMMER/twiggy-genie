@@ -201,6 +201,7 @@ function AuthScreen({ onAuthenticated, isDarkMode, onToggleTheme }: {
   const [city, setCity] = useState('Mumbai')
   const [budget, setBudget] = useState('1200')
   const [allergens, setAllergens] = useState<string[]>([])
+  const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [addressLine, setAddressLine] = useState('')
@@ -302,15 +303,16 @@ function AuthScreen({ onAuthenticated, isDarkMode, onToggleTheme }: {
                   <label className="field"><span>Diet preference</span><select value={diet} onChange={(event) => setDiet(event.target.value as Diet)}>{DIETS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
                   <label className="field"><span>Delivery city</span><select value={city} onChange={(event) => setCity(event.target.value)}>{CITIES.map((name) => <option key={name}>{name}</option>)}</select></label>
                 </div>
-                <label className="field"><span>Typical order budget <small>₹</small></span><input type="number" min="1" max="100000" required value={budget} onChange={(event) => setBudget(event.target.value)} /></label>
+                <label className="field"><span>Typical order budget * <small>₹</small></span><input type="number" min="1" max="100000" required value={budget} onChange={(event) => setBudget(event.target.value)} /></label>
                 <fieldset className="allergen-fieldset">
                   <legend>Food allergies <small>Choose all that apply</small></legend>
                   <div className="allergen-options">{ALLERGENS.map((item) => <label key={item.value} className={`allergen-option ${allergens.includes(item.value) ? 'selected' : ''}`}><input type="checkbox" checked={allergens.includes(item.value)} onChange={() => toggleAllergen(item.value)} /><span className="fake-check">{allergens.includes(item.value) && <Check size={12} />}</span>{item.label}</label>)}</div>
                 </fieldset>
                 {mode === 'signup' && (
                   <>
-                    <label className="field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
-                    <label className="field"><span>Password <small>At least 12 characters</small></span><input type="password" autoComplete="new-password" minLength={12} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Create a strong password" /></label>
+                    <label className="field"><span>Full name *</span><input type="text" autoComplete="name" minLength={2} maxLength={80} required value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Your full name" /></label>
+                    <label className="field"><span>Email address *</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
+                    <label className="field"><span>Password * <small>At least 12 characters</small></span><input type="password" autoComplete="new-password" minLength={12} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Create a strong password" /></label>
                     <div className="optional-address"><span className="optional-title">Delivery address <small>Optional now, required before checkout</small></span>
                       <label className="field"><span>Address line</span><input value={addressLine} onChange={(event) => setAddressLine(event.target.value)} placeholder="Flat, building, street, area" /></label>
                       <div className="field-row"><label className="field"><span>State</span><input value={stateName} onChange={(event) => setStateName(event.target.value)} /></label><label className="field"><span>PIN code</span><input value={postalCode} onChange={(event) => setPostalCode(event.target.value)} inputMode="numeric" /></label></div>
